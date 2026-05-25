@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- ========== APPENDER DEFINITIONS ========== -->
+
+    <!-- Console Appender: Xuất log ra Console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Rolling File Appender: Ghi log ra file với cơ chế xoay vòng -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/app.log</file>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- Pattern lưu trữ file log theo ngày + index -->
+            <fileNamePattern>logs/app-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <!-- Kích thước tối đa của một file log: 100MB (theo yêu cầu đề bài) -->
+            <maxFileSize>100MB</maxFileSize>
+            <!-- Giữ tối đa 30 ngày log cũ -->
+            <maxHistory>30</maxHistory>
+            <!-- Tổng dung lượng log tối đa: 1GB -->
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ========== PROFILE: DEV ========== -->
+    <!-- Log level: DEBUG, chỉ xuất ra Console (ConsoleAppender) để tiện theo dõi khi Code -->
+    <springProfile name="dev">
+        <logger name="com.example.session10_ex4" level="DEBUG" additivity="false">
+            <appender-ref ref="CONSOLE" />
+        </logger>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE" />
+        </root>
+    </springProfile>
+
+    <!-- ========== PROFILE: PROD ========== -->
+    <!-- Log level: INFO, tắt hoàn toàn Console, bắt buộc xuất log ra File (RollingFileAppender) -->
+    <springProfile name="prod">
+        <logger name="com.example.session10_ex4" level="INFO" additivity="false">
+            <appender-ref ref="FILE" />
+        </logger>
+
+        <root level="WARN">
+            <appender-ref ref="FILE" />
+        </root>
+    </springProfile>
+
+</configuration>
